@@ -206,10 +206,10 @@ function initApp() {
     els.btnRescan.hidden = true;
     els.cameraPlaceholder.hidden = false;
     els.btnRetryCamera.hidden = true;
-    els.cameraMessage.textContent = 'Đang mở camera sau...';
+    els.cameraMessage.textContent = 'Đang mở camera...';
 
     if (!navigator.mediaDevices?.getUserMedia) {
-      els.cameraMessage.textContent = 'Trình duyệt không mở được camera trực tiếp. Mẹ bấm nút “🖼️ Chọn ảnh” bên dưới để chụp nhé!';
+      els.cameraMessage.textContent = 'Không mở được camera. Bấm 🖼️ Ảnh để chụp.';
       return;
     }
 
@@ -223,7 +223,7 @@ function initApp() {
       els.video.hidden = false;
       els.cameraPlaceholder.hidden = true;
     } catch {
-      els.cameraMessage.textContent = 'Chưa có quyền mở camera (hoặc cần mở qua HTTPS). Mẹ vẫn có thể bấm “🖼️ Chọn ảnh” để chụp trực tiếp!';
+      els.cameraMessage.textContent = 'Chưa có quyền camera. Bấm 🖼️ Ảnh để chụp.';
       els.btnRetryCamera.hidden = false;
     }
   }
@@ -360,14 +360,14 @@ function initApp() {
     els.resultPanel.hidden = false;
 
     els.produceType.textContent = result.produce_type;
-    els.scannedCount.textContent = `Đã soi ${result.items.length} quả`;
+    els.scannedCount.textContent = `${result.items.length} quả`;
 
     const bestItems = result.items.filter((i) => i.is_best);
     if (bestItems.length > 0) {
       const labels = bestItems.map((b) => `#${b.index} (${b.score}%)`).join(', ');
-      els.bestHeadline.textContent = `Nên chọn quả ${labels}`;
+      els.bestHeadline.textContent = `Nên lấy ${labels}`;
     } else {
-      els.bestHeadline.textContent = 'Không thấy rõ rau củ trong ảnh';
+      els.bestHeadline.textContent = 'Không thấy rau củ rõ';
     }
     els.bestSummary.textContent = result.summary;
 
@@ -394,8 +394,8 @@ function initApp() {
       const title = document.createElement('div');
       title.className = 'item-title';
       title.textContent = item.is_best
-        ? `★ Quả #${item.index} · ${item.label} (Tốt nhất)`
-        : `Quả #${item.index} · ${item.label}`;
+        ? `★ #${item.index} · ${item.label}`
+        : `#${item.index} · ${item.label}`;
       const reason = document.createElement('div');
       reason.className = 'item-reason';
       reason.textContent = item.reason;

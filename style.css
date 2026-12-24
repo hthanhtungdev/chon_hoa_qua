@@ -60,12 +60,6 @@ body {
   color: var(--primary);
 }
 
-.subtitle {
-  margin: 0;
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-
 .icon-btn {
   display: inline-flex;
   align-items: center;
@@ -340,21 +334,6 @@ body {
   box-shadow: var(--shadow);
 }
 
-.empty-card h2 {
-  margin: 0 0 10px;
-  font-size: 1.15rem;
-}
-
-.guide-list {
-  margin: 0 0 14px;
-  padding-left: 20px;
-  font-size: 1rem;
-}
-
-.guide-list li {
-  margin-bottom: 8px;
-}
-
 .tag-best {
   display: inline-block;
   padding: 1px 8px;
@@ -439,12 +418,6 @@ body {
   font-size: 1.05rem;
 }
 
-.hint-tap {
-  font-weight: 500;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
 .items-list {
   display: flex;
   flex-direction: column;
@@ -505,10 +478,9 @@ body {
   background: var(--low);
 }
 
-.disclaimer,
 .note-small {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   color: var(--muted);
 }
 
@@ -625,10 +597,6 @@ body {
 
 /* Small phones (<= 380px) */
 @media (max-width: 380px) {
-  .btn-label {
-    display: none;
-  }
-
   .controls {
     grid-template-columns: 1fr;
   }

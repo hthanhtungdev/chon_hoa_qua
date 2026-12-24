@@ -16,14 +16,9 @@
   <header class="topbar">
     <div class="brand">
       <span class="brand-icon" aria-hidden="true">🥬</span>
-      <div>
-        <h1>Chọn Quả Ngon</h1>
-        <p class="subtitle">Soi camera · Khoanh quả đẹp</p>
-      </div>
+      <h1>Chọn Quả Ngon</h1>
     </div>
-    <button id="btnSettings" class="icon-btn" type="button" aria-label="Cài đặt API key">
-      ⚙️ <span class="btn-label">Cài đặt</span>
-    </button>
+    <button id="btnSettings" class="icon-btn" type="button" aria-label="Cài đặt">⚙️</button>
   </header>
 
   <main class="layout">
@@ -37,9 +32,9 @@
         <!-- Trạng thái chưa có camera -->
         <div id="cameraPlaceholder" class="placeholder">
           <div class="placeholder-icon">📷</div>
-          <p id="cameraMessage">Đang mở camera sau...</p>
+          <p id="cameraMessage">Đang mở camera...</p>
           <button id="btnRetryCamera" class="btn btn-secondary" type="button" hidden>
-            Mở lại camera
+            Mở lại
           </button>
         </div>
 
@@ -48,7 +43,7 @@
           <div class="scan-line"></div>
           <div class="scan-badge">
             <span class="spinner" aria-hidden="true"></span>
-            Đang soi từng quả...
+            Đang quét...
           </div>
         </div>
       </div>
@@ -56,13 +51,13 @@
       <!-- Thanh nút bấm chính (to, dễ bấm 1 tay) -->
       <div class="controls">
         <button id="btnScan" class="btn btn-primary" type="button">
-          📸 Quét chọn quả ngon
+          📸 Quét
         </button>
         <button id="btnRescan" class="btn btn-primary" type="button" hidden>
           🔄 Quét tiếp
         </button>
         <label class="btn btn-secondary file-btn" for="fileInput">
-          🖼️ Chọn ảnh
+          🖼️ Ảnh
         </label>
         <input id="fileInput" type="file" accept="image/*" capture="environment" hidden />
       </div>
@@ -73,84 +68,71 @@
     <!-- Khu vực Kết quả phân tích -->
     <section class="result-section" aria-label="Kết quả gợi ý">
       <div id="emptyState" class="card empty-card">
-        <h2>Cách dùng nhanh cho mẹ</h2>
-        <ol class="guide-list">
-          <li>Đưa camera nhìn rõ <strong>2–6 quả</strong> cùng lúc (đủ ánh sáng).</li>
-          <li>Bấm nút xanh <strong>“Quét chọn quả ngon”</strong>.</li>
-          <li>AI sẽ khoanh <span class="tag-best">màu xanh lá</span> quả nhìn ngon nhất kèm mẹo kiểm tra bằng tay.</li>
-        </ol>
-        <p class="note-small">
-          💡 Mở bằng link cài sẵn hoặc bấm <strong>⚙️ Cài đặt</strong> góc trên để dán mã AI 1 lần duy nhất.
-        </p>
+        <p class="note-small">Đưa camera vào 2–6 quả rồi bấm <strong>📸 Quét</strong>. Quả đẹp nhất sẽ được khoanh <span class="tag-best">xanh lá</span>.</p>
       </div>
 
       <div id="resultPanel" class="result-panel" hidden>
         <div class="card summary-card">
           <div class="summary-top">
-            <span id="produceType" class="pill-produce">Rau củ quả</span>
+            <span id="produceType" class="pill-produce">Rau củ</span>
             <span id="scannedCount" class="pill-count">0 quả</span>
           </div>
-          <h2 id="bestHeadline" class="best-headline">Nên lấy quả #1</h2>
+          <h2 id="bestHeadline" class="best-headline">Nên lấy #1</h2>
           <p id="bestSummary" class="best-summary"></p>
 
           <div id="handTipsBox" class="tips-box" hidden>
-            <div class="tips-title">✋ Mẹ kiểm tra thêm bằng tay:</div>
+            <div class="tips-title">✋ Kiểm tra tay:</div>
             <ul id="handTipsList" class="tips-list"></ul>
           </div>
         </div>
 
         <div class="card items-card">
-          <h3>Chi tiết từng quả <span class="hint-tap">(chạm để xem trên ảnh)</span></h3>
+          <h3>Chi tiết</h3>
           <div id="itemsList" class="items-list"></div>
         </div>
-
-        <p class="disclaimer">
-          ⚠️ AI chỉ nhìn được bề ngoài qua camera (màu sắc, vết dập, cuống). Mẹ nhớ cầm thử độ nặng và độ chắc tay trước khi mua nhé!
-        </p>
       </div>
     </section>
   </main>
 
-  <!-- Modal Cài đặt (Con cài 1 lần cho mẹ) -->
+  <!-- Modal Cài đặt -->
   <div id="settingsModal" class="modal-backdrop" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-header">
-        <h2 id="settingsTitle">⚙️ Cài đặt AI (Miễn phí)</h2>
+        <h2 id="settingsTitle">⚙️ Cài đặt</h2>
         <button id="btnCloseSettings" class="icon-btn" type="button" aria-label="Đóng">✕</button>
       </div>
 
       <form id="settingsForm" class="modal-body">
         <label class="field">
-          <span>Gemini API Key (miễn phí)</span>
+          <span>API Key</span>
           <input
             id="apiKeyInput"
             type="password"
-            placeholder="Dán mã AQ... hoặc AIza... vào đây"
+            placeholder="Dán key..."
             autocomplete="off"
             spellcheck="false"
           />
           <small>
-            Lấy key miễn phí tại
             <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">
-              Google AI Studio
-            </a>. Key chỉ lưu trên máy này.
+              Lấy key tại Google AI Studio
+            </a>
           </small>
         </label>
 
         <label class="field">
-          <span>Mô hình AI</span>
+          <span>Model</span>
           <select id="modelSelect">
-            <option value="gemini-2.5-flash">Gemini 2.5 Flash (Ổn định - Khuyên dùng)</option>
-            <option value="gemini-flash-latest">Gemini Flash Latest (Bản mới nhất)</option>
-            <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (Nhanh, tiết kiệm lượt)</option>
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+            <option value="gemini-flash-latest">Gemini Flash Latest</option>
+            <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite</option>
             <option value="gemini-3-flash-preview">Gemini 3 Flash Preview</option>
           </select>
         </label>
 
         <div class="modal-actions">
-          <button type="submit" class="btn btn-primary">Lưu cài đặt</button>
+          <button type="submit" class="btn btn-primary">Lưu</button>
           <button type="button" id="btnCopyShareLink" class="btn btn-secondary">
-            🔗 Chép link cài sẵn cho mẹ
+            🔗 Chép link cài sẵn
           </button>
         </div>
         <p id="shareHint" class="note-small" hidden></p>
